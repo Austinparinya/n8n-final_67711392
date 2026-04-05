@@ -1,0 +1,163 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "data",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fd620746-2f13-4868-a7ef-60e0ff804432",
+      "name": "Webhook",
+      "webhookId": "6ba72155-41f5-40f3-8ed5-949e85937d7c"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4",
+          "mode": "list",
+          "cachedResultName": "รับข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1767835136,
+          "mode": "list",
+          "cachedResultName": "รับข้อมูลการเบิกอุปกรณ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4/edit#gid=1767835136"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "671d8f11-a55b-4fd4-86ab-37cdaef11e88",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "HDKAQw4385SKC6qr",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e2a6cfe9-67c2-4422-a628-c90b64aae63a",
+              "name": "name",
+              "value": "={{ $json['ชื่อ – นามสกุลชื่อ'] }}",
+              "type": "string"
+            },
+            {
+              "id": "0b60856c-67d2-414c-bb41-079b2d54398a",
+              "name": "department",
+              "value": "={{ $json['แผนก'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8c737eb0-bd16-4009-afb9-01d7e9c50b30",
+              "name": "itemlist",
+              "value": "={{ $json['รายชื่ออุปกรณ์'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c6033fc7-318a-406a-87ff-2c6edf481eaa",
+              "name": "amount",
+              "value": "={{ $json['จำนวนที่เบิก'] }}",
+              "type": "number"
+            },
+            {
+              "id": "0dbc3d05-0054-438a-b5b7-c248b6843784",
+              "name": "data",
+              "value": "={{ $json['ประทับเวลา'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "ac712f86-8d75-4f8b-9a2e-a5125029077d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        624,
+        0
+      ],
+      "id": "660b175b-f9e5-448f-a9c7-1ccce73a67c8",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "508e379e-05da-48f9-a311-210309c3f6b3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0000c8550b88e8c8fe266af0a7f03b8181584113652978224ea5bd0434603bc6"
+  },
+  "id": "T4EpT4djsV5fwjNQ",
+  "tags": []
+}

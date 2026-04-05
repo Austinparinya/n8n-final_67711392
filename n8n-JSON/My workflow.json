@@ -1,0 +1,121 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "return items.map(item => {\n\n  const serial = item.json[\"ประทับเวลา\"];\n\n  const excelEpoch = new Date(1899, 11, 30);\n  const date = new Date(excelEpoch.getTime() + serial * 86400000);\n\n  item.json[\"วันที่\"] = date.toLocaleString(\"th-TH\");\n\n  return item;\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "3af526d1-ace6-426e-b0ff-08b10d6fd305",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['อีเมล'] }}",
+        "subject": "กรอกข้อมูลสำเร็จ",
+        "emailType": "text",
+        "message": "=ชื่อนามสกุล {{ $json['ชื่อ – นามสกุลชื่อ'] }}\nแผนก {{ $json['แผนก'] }}\nอุปกรณ์ {{ $json['รายชื่ออุปกรณ์'] }}\nจำนวน {{ $json['จำนวนที่เบิก'] }}\nวันที่ {{ $json['วันที่'] }}",
+        "options": {
+          "ccList": ""
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "919ffeac-6e44-4a19-aa28-2b45dd90b519",
+      "name": "Send a message",
+      "webhookId": "b26f6e80-9f14-414d-a4d5-390f1080f5a6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "r3NR0EEgxjWCERSr",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4",
+          "mode": "list",
+          "cachedResultName": "รับข้อมูลการเบิกอุปกรณ์",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1767835136,
+          "mode": "list",
+          "cachedResultName": "รับข้อมูลการเบิกอุปกรณ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1EvzoqbbjbYguDp4qvdLRBadfww1BG1p8Gpyap3gJZ-4/edit#gid=1767835136"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cd533812-63b5-47c2-ab60-1014c171d1cd",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ar2crv7TLxGkrL33",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8f6f47ee-7f05-4300-b3e5-ef30eed7707b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0000c8550b88e8c8fe266af0a7f03b8181584113652978224ea5bd0434603bc6"
+  },
+  "id": "oj24reLBk6GzOGHn",
+  "tags": []
+}
